@@ -1,0 +1,5 @@
+COPY --from=project --chmod=644 requirements.txt /tmp/requirements.txt
+RUN install -d -o "$username" /opt/venv \
+    && runuser -u "$username" -- python3 -m venv /opt/venv \
+    && runuser -u "$username" -- /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
+    && echo 'export PATH="/opt/venv/bin:$PATH"' > /etc/bashrc/python-venv.bashrc

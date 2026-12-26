@@ -1,0 +1,5 @@
+services:
+  web:
+    build:
+      additional_contexts:
+        project: ${DDEV_APPROOT}
